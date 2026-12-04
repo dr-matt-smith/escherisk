@@ -1,0 +1,24 @@
+{
+  "name": "The turning bridge",
+  "description": "A bridge turns on a wheel. Turn it once to step onto it from the start, walk to its middle, then turn it again to reach the stairs up to the gem. It won't turn while you stand on one of its ends.",
+  "startView": 1,
+  "start": [-4, 2, 0],
+  "goal": [0, 3, 4],
+  "tiles": [
+    { "at": [-4, 2, 0] },
+    { "at": [-3, 2, 0] },
+    { "at": [-2, 2, 0] },
+    { "at": [0, 2, -1] },
+    { "at": [0, 2, 0] },
+    { "at": [0, 2, 1] },
+    { "at": [2, 2, 0] },
+    { "at": [3, 2, 0] },
+    { "at": [0, 2, 2] },
+    { "at": [0, 3, 3], "stairs": "+z" },
+    { "at": [0, 3, 4] }
+  ],
+  "illusions": [],
+  "rotators": [
+    { "hub": [0, 2, 0], "arms": [[0, 2, -1], [0, 2, 1]] }
+  ]
+}

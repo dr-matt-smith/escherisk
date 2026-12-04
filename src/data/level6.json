@@ -1,0 +1,31 @@
+{
+  "name": "Two cogs",
+  "description": "Two one-armed bridges, each on its own cog. Turn the first to reach its hub, then turn both so their arms meet in the middle, and cross to the second hub. The stairs to the south look like the way on, but lead nowhere. The gem is on a high platform that only joins the second bridge from view 2, while that bridge points north. A bridge only turns while you are off its arm, so the hubs are where the turning happens.",
+  "startView": 0,
+  "start": [-4, 2, 0],
+  "goal": [2, 4, -5],
+  "tiles": [
+    { "at": [-4, 2, 0] },
+    { "at": [-3, 2, 0] },
+    { "at": [0, 2, -2] },
+    { "at": [0, 2, -1] },
+    { "at": [0, 2, 0] },
+    { "at": [5, 2, 0] },
+    { "at": [6, 2, 0] },
+    { "at": [7, 2, 0] },
+    { "at": [8, 2, 0] },
+    { "at": [9, 2, 0] },
+    { "at": [5, 2, 3] },
+    { "at": [5, 3, 4], "stairs": "+z" },
+    { "at": [5, 3, 5] },
+    { "at": [3, 4, -5] },
+    { "at": [2, 4, -5] }
+  ],
+  "illusions": [
+    { "a": [5, 2, -2], "b": [3, 4, -5], "view": 2 }
+  ],
+  "rotators": [
+    { "hub": [0, 2, 0], "arms": [[0, 2, -1], [0, 2, -2]] },
+    { "hub": [5, 2, 0], "arms": [[6, 2, 0], [7, 2, 0]] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "One view",
+  "description": "The low path climbs some stairs to a dead end. From view 0 the dead end lines up with the high platform, and the character can walk across.",
+  "startView": 1,
+  "start": [0, 1, 0],
+  "goal": [6, 3, 3],
+  "tiles": [
+    { "at": [0, 1, 0] },
+    { "at": [0, 1, -1] },
+    { "at": [0, 1, -2] },
+    { "at": [1, 1, -2] },
+    { "at": [2, 1, -2] },
+    { "at": [3, 2, -2], "stairs": "+x" },
+    { "at": [4, 2, -2] },
+    { "at": [4, 2, -1] },
+    { "at": [4, 2, 0] },
+    { "at": [5, 3, 2] },
+    { "at": [5, 3, 3] },
+    { "at": [6, 3, 3] }
+  ],
+  "illusions": [
+    { "a": [4, 2, 0], "b": [5, 3, 2], "view": 0 }
+  ]
+}

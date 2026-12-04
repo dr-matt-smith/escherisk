@@ -1,0 +1,20 @@
+{
+  // Settings for the type checker ("npm run check", and the check in every build).
+  // esbuild makes dist/app.js and tsx runs the tests: neither checks types, so tsc only checks, never emits.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "types": ["node"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "tests", "tools/*.ts", "build.ts"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "A turn for the better",
+  "description": "The bridge starts out joining the start to its hub, and turning it east only leads to a dead end. Turned south instead, it seems to go nowhere - until, from view 0, its end lines up with a high platform two levels up, and the way to the gem opens. The illusion only exists while the bridge points south.",
+  "startView": 1,
+  "start": [-4, 2, 0],
+  "goal": [3, 4, 5],
+  "tiles": [
+    { "at": [-4, 2, 0] },
+    { "at": [-3, 2, 0] },
+    { "at": [-2, 2, 0] },
+    { "at": [-1, 2, 0] },
+    { "at": [0, 2, 0] },
+    { "at": [3, 2, 0] },
+    { "at": [4, 2, 0] },
+    { "at": [2, 4, 5] },
+    { "at": [3, 4, 5] }
+  ],
+  "illusions": [
+    { "a": [0, 2, 2], "b": [2, 4, 5], "view": 0 }
+  ],
+  "rotators": [
+    { "hub": [0, 2, 0], "arms": [[-1, 2, 0], [-2, 2, 0]] }
+  ]
+}

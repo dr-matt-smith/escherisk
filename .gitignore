@@ -1,0 +1,8 @@
+node_modules/
+test_output/
+.DS_Store
+
+# Celbridge editor packages used while making the game; not part of it
+tools/emoji-sprite/
+tools/image-editor/
+tools/sound-fx/

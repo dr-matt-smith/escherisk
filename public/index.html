@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escherisk - an A-Frame prototype</title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- A-Frame (and the three.js inside it) comes from its own site, so the page needs the internet. -->
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <!-- Our code: registers the components, so it must come before the <a-scene> below is created. -->
+    <script src="app.js"></script>
+  </head>
+  <body>
+    <!--
+      webxr: in AR, ask for hit testing (finding real surfaces) and a DOM overlay (this page's HTML on top).
+      ar-hit-test: in AR, a tap on a real surface moves #world there.
+      xr-mode-ui: shows both the VR and the AR button, where the device supports them.
+      game: the game itself - see src/main.ts.
+    -->
+    <a-scene
+      game
+      background="color: #f7e6d8"
+      renderer="antialias: true"
+      xr-mode-ui="XRMode: xr"
+      webxr="optionalFeatures: hit-test, local-floor, dom-overlay; overlayElement: #overlay"
+      ar-hit-test="target: #world; enabled: false"
+    >
+      <a-entity light="type: ambient; color: #ffffff; intensity: 1.1"></a-entity>
+      <a-entity light="type: directional; color: #fff6ec; intensity: 1.6" position="0.6 2 1.2"></a-entity>
+
+      <!-- #world is what moves and shrinks in VR and AR. #level is shifted so its middle is at #world's origin. -->
+      <a-entity id="world">
+        <a-entity id="level"></a-entity>
+      </a-entity>
+
+      <!-- On screen: the rig turns around the level, carrying the orthographic camera with it. -->
+      <a-entity id="rig" snap-rotate>
+        <a-entity id="camera" camera ortho-camera></a-entity>
+      </a-entity>
+
+      <!-- In VR and AR: a tap on a phone screen, or a controller's trigger, selects a tile. -->
+      <a-entity cursor="rayOrigin: xrselect" raycaster="objects: .tile; far: 20"></a-entity>
+      <a-entity laser-controls="hand: left" raycaster="objects: .tile; far: 20; lineColor: #2f8f9d"></a-entity>
+      <a-entity laser-controls="hand: right" raycaster="objects: .tile; far: 20; lineColor: #2f8f9d"></a-entity>
+    </a-scene>
+
+    <!--
+      The HTML on top of the scene. In AR on a phone it is shown over the camera view (the DOM overlay).
+      The info panel (top left) has a fixed size, and the buttons (top right) are in a panel of their own,
+      so messages of any length never move the buttons.
+    -->
+    <div id="overlay">
+      <div class="panel info">
+        <h1>Escherisk</h1>
+        <p id="status">(if you can read this, app.js has not run - build the project)</p>
+        <p class="hint screen-only">Drag, Q / E or the arrow keys turn the view.</p>
+        <p id="cog-hint" class="hint cog-hint" hidden></p>
+      </div>
+      <div class="panel controls">
+        <!-- A button for each level, filled in by Hud.showLevelList(), so any level can be tried at any time. -->
+        <div class="level-list">
+          <span>Levels</span>
+          <div id="level-list" class="level-buttons"></div>
+        </div>
+        <div class="action-buttons">
+          <button id="turn-left" class="screen-only" title="Q or the left arrow key">Turn left</button>
+          <button id="turn-right" class="screen-only" title="E or the right arrow key">Turn right</button>
+          <!-- Next level joins this row once the gem is reached, so it never leaves a blank line in the panel. -->
+          <button id="next-level" class="unavailable">Next level</button>
+          <button id="reset">Reset</button>
+          <button id="place-again" class="ar-only">Place again</button>
+        </div>
+        <label class="graph-toggle" title="G: show the links the character can walk along">
+          <input type="checkbox" id="show-graph"> Show graph
+        </label>
+      </div>
+      <!-- Shown over the scene once the last level is finished. -->
+      <div id="game-complete" hidden>Game Complete</div>
+    </div>
+  </body>
+</html>

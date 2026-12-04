@@ -1,0 +1,29 @@
+{
+  "name": "Cogs at two heights",
+  "description": "Two one-armed bridges on two cogs, the second two levels higher than the first. They never truly meet: the low bridge must point east and the high one west, and then, from view 1, the end of the low bridge seems to touch the end of the high one. Cross there, then turn the high bridge round to the stairs up to the gem. The platform south of the low bridge is a dead end.",
+  "startView": 0,
+  "start": [-4, 2, 0],
+  "goal": [7, 5, 3],
+  "tiles": [
+    { "at": [-4, 2, 0] },
+    { "at": [-3, 2, 0] },
+    { "at": [0, 2, -2] },
+    { "at": [0, 2, -1] },
+    { "at": [0, 2, 0] },
+    { "at": [0, 2, 3] },
+    { "at": [1, 2, 3] },
+    { "at": [7, 4, -4] },
+    { "at": [7, 4, -3] },
+    { "at": [7, 4, -2] },
+    { "at": [7, 4, 1] },
+    { "at": [7, 5, 2], "stairs": "+z" },
+    { "at": [7, 5, 3] }
+  ],
+  "illusions": [
+    { "a": [2, 2, 0], "b": [5, 4, -2], "view": 1 }
+  ],
+  "rotators": [
+    { "hub": [0, 2, 0], "arms": [[0, 2, -1], [0, 2, -2]] },
+    { "hub": [7, 4, -2], "arms": [[7, 4, -3], [7, 4, -4]] }
+  ]
+}
