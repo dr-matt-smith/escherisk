@@ -1,5 +1,7 @@
 # Escherisk - an A-Frame + TypeScript prototype
 
+**Play it at https://dr-matt-smith.github.io/escherisk/** (VR and AR work there too, as it is served over HTTPS).
+
 A proof of concept for an isometric, point-and-click puzzle game built on impossible geometry, made with
 A-Frame and TypeScript. It runs in three ways:
 
