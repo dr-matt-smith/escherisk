@@ -2,6 +2,10 @@
 
 **Play it at https://dr-matt-smith.github.io/escherisk/** (VR and AR work there too, as it is served over HTTPS).
 
+Escherisk was created in [Celbridge](https://www.celbridge.org/), which can be used to edit the code and
+the level data, and to build the HTML/JS web distribution in `dist/`. Open this folder as a Celbridge
+project to work on it. Celbridge can be downloaded from https://www.celbridge.org/download/.
+
 A proof of concept for an isometric, point-and-click puzzle game built on impossible geometry, made with
 A-Frame and TypeScript. It runs in three ways:
 
