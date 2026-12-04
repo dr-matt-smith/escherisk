@@ -12,6 +12,16 @@ A-Frame and TypeScript. It runs in three ways:
 - **in AR** (e.g. Chrome on Android, or a Quest in passthrough): tap a real surface to put the diorama on
   it, then tap tiles to walk. "Place again" moves it.
 
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Level 1: a low path that climbs to a dead end, and the gem on a high platform](screenshots/level1.png) | ![Level 4: a blue-green bridge on a cog, which the player turns to make a path](screenshots/level4.png) |
+| **Level 1: One view.** Turn the view until the paths line up. | **Level 4: The turning bridge.** Click the blue cog to turn the bridge. |
+| ![Level 6 with Show graph on: a line for every link the character can walk along](screenshots/level6-graph.png) | ![Level 7: two turning bridges at different heights](screenshots/level7.png) |
+| **Level 6: Two cogs**, with Show graph on: a line for every link. | **Level 7: Cogs at two heights.** Two bridges and an illusion. |
+
 ## The levels
 
 - **Level 1: One view.** The low path climbs some stairs to a dead end. Far away, a high platform holds
